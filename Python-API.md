@@ -1,6 +1,6 @@
 # Definition of constant
 
-```
+```python
 MULTITHREAD_AUTO = 0
 ENVIRONMENT_AUTO = -1
 
@@ -32,7 +32,7 @@ DETECTOR_FLAG_NORMAL = 0
 ```
 
 # Definition of data structure
-```
+```python
 Environment = namedtuple("Environment", ["id", "type", "name", "backend", "props"])
 DetectorObject = namedtuple("DetectorObject", ["category", "prob", "x", "y", "w", "h"])
 ClassifierClass = namedtuple("ClassifierClass", ["category", "prob"])
@@ -110,7 +110,7 @@ def get_gpu_environment_id() :
 ```
 # Predict API
 
-```
+```python
 class Net :
     """ wrapper class for ailia network model instance 
     """
@@ -365,7 +365,7 @@ class Net :
 
 # Detector API
 
-```
+```python
 class Detector(Net) : 
     """ wrapper class for ailia object detector (YOLO style) instance
     """
@@ -474,7 +474,7 @@ class Detector(Net) :
 
 # Classifier API
 
-```
+```python
 class Classifier(Net) : 
     """ wrapper class for ailia image classifier instance
     """
