@@ -472,7 +472,7 @@ class Detector(Net) :
         """
 ```
 
-Classifier API
+# Classifier API
 
 ```
 class Classifier(Net) : 
