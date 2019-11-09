@@ -40,7 +40,7 @@ ClassifierClass = namedtuple("ClassifierClass", ["category", "prob"])
 
 # API wrapper (common in library module)
 
-```
+```python
 def set_temporary_cache_path(path) :
     """ set system cache path.
     for now, this function only affects the android environment.
