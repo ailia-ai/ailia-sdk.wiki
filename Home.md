@@ -1,9 +1,3 @@
-# API reference
+# Release Note
 
-[Python API](https://github.com/axinc-ai/ailia-sdk/wiki/Python-API)
-
-C++ API
-
-JNI API
-
-C# API
+2021.12.20 Added documents
