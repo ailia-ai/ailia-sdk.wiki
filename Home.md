@@ -1,3 +1,3 @@
 # Release Note
 
-2021.12.20 Added documents
+[pip](https://github.com/axinc-ai/ailia-sdk/wiki/pip-release-note)
