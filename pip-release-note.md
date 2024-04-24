@@ -1,3 +1,4 @@
+- 1.3.0.6 Fix the issue of the locale becoming None in certain environments.
 - 1.3.0.5 Fix architecture error on Arm64 device + 32bit OS, Fix ailia audio import error, Fix license renew error
 - 1.3.0.4 Fix license file download error on Windows
 - 1.3.0.3 First release
