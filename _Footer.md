@@ -1,1 +1,1 @@
-(c) 2019 ax Inc. & AXELL CORPORATION
+(c) 2019 - 2026 ailia Inc. & AXELL CORPORATION
