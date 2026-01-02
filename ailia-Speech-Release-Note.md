@@ -3,6 +3,8 @@ ailia AI Speech Release Note
 
 1.5.0.1 2026/01/02
 ・C APIとPython APIのドキュメントの誤植を修正
+・C APIのサンプルでlarge_v3_turboに対応
+・C APIのサンプルで使用するSenseVoiceのモデルをFP32に変更
 ・ailia SDKを1.6.1に更新
 ・ailia Tokenizerを1.5.1に更新
 
