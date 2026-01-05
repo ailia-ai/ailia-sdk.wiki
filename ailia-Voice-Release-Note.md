@@ -1,6 +1,22 @@
 ```
 ailia AI Voice Release Note
 
+1.4.0 2026/01/05
+機能追加
+・JNI対応
+機能改善
+・stderrにWARNINGが出力されないように変更
+ビルド環境更新
+・Androidの16KBページサイズ対応
+・Android NDKを24に更新
+・LinuxをUbuntu22.04に更新
+・WindowsをMSVC2022に更新
+・macOSを14に更新
+ドキュメント
+・Python APIのドキュメントを強化
+依存ライブラリ
+・ailia SDKを1.6.1に更新
+
 1.3.0 2025/01/23
 ・ailiaSetUserDictionaryFile API対応
 ・ailia SDKを1.5に更新
