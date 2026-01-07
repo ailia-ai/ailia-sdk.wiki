@@ -1,6 +1,12 @@
 ```
 ailia AI Speech Release Note
 
+1.5.1 2026/01/07
+・SenseVoiceでバッファオーバランが発生することがある問題を修正
+・出力結果の一貫性向上のためSenseVoiceの乱数のシードを固定
+・Androidのシンボルの非公開化
+・macOSのビルド環境をmacos14に更新
+
 1.5.0.1 2026/01/02
 ・C APIとPython APIのドキュメントの誤植を修正
 ・C APIのサンプルでlarge_v3_turboに対応
