@@ -1,9 +1,10 @@
 ```
 ailia AI Speech Release Note
 
-1.5.1 2026/01/07
+1.5.1 2026/01/09
 ・SenseVoiceでバッファオーバランが発生することがある問題を修正
 ・出力結果の一貫性向上のためSenseVoiceの乱数のシードを固定
+・C# APIにSetSilentThresholdを追加
 ・Androidのシンボルの非公開化
 ・macOSのビルド環境をmacos14に更新
 
