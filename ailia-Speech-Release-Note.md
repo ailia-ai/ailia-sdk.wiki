@@ -1,6 +1,10 @@
 ```
 ailia AI Speech Release Note
 
+1.5.2 2026/01/19
+・SenseVoiceの精度改善（PreEmphasis）
+・WindowsのDLLのバージョンリソースの表記をx64に修正
+
 1.5.1 2026/01/09
 ・SenseVoiceでバッファオーバランが発生することがある問題を修正
 ・出力結果の一貫性向上のためSenseVoiceの乱数のシードを固定
