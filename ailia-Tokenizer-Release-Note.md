@@ -1,6 +1,14 @@
 ```
 ailia Tokenizer Release Note
 
+1.6.0 2026/01/18
+・C API
+　・AILIA_TOKENIZER_TYPE_GEMMAを追加
+　・AILIA_TOKENIZER_TYPE_XLM_ROBERTAでailiaTokenizerOpenAddedTokensFileに対応
+・Python API
+　・GemmaTokenizerを追加
+　・XLMRobertaTokenizerでadded_tokens.jsonに対応
+
 1.5.1 2026/01/01
 ・ビルド環境更新
 　・Androidのシンボルの非公開化
