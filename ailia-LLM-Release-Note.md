@@ -1,6 +1,13 @@
 ```
 ailia LLM Release Note
 
+1.4.1 2026/05/12
+llama.cppの更新 (b7753 -> b8730)
+デコード開始時にkv_cacheを再利用する処理を追加
+fitを使用してVRAM容量に応じて自動的にGPUレイヤーを割り当てる処理を追加
+ailiaLLMSetThinking APIを追加
+マルチモーダルプロジェクター読み込み時のデバッグログ出力を抑制
+
 1.4.0 2026/03/10
 llama.cppの更新 (b5800 -> b7753)
 Flash Attentionの無効化（Vulkanで速度が低下するため）
