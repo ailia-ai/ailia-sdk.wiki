@@ -1,6 +1,12 @@
 ```
 ailia AI Speech Release Note
 
+1.5.3 2026/07/08
+・Arm Windows対応
+・JNIに重複していたtranscribeState APIを削除
+・JNIのドキュメントを追加
+・CとC#のドキュメントでFinalizeInputData APIを使用するように更新
+
 1.5.2 2026/01/19
 ・SenseVoiceの精度改善（PreEmphasis）
 ・WindowsのDLLのバージョンリソースの表記をx64に修正
