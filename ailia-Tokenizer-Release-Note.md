@@ -1,6 +1,14 @@
 ```
 ailia Tokenizer Release Note
 
+1.6.1 2026/07/08
+・C API
+　・Arm Windows対応
+・Python API
+　・Arm Windows対応
+・ドキュメント
+　・JNIのドキュメントを追加
+
 1.6.0 2026/01/18
 ・C API
 　・AILIA_TOKENIZER_TYPE_GEMMAを追加
