@@ -1,6 +1,18 @@
 ```
 ailia AI Voice Release Note
 
+1.5.1 2026/07/08
+環境追加
+・Arm Windows対応
+モデル追加
+・Python APIに蒸留モデルを追加
+サンプル
+・Unityサンプルに蒸留モデルを追加
+・Unityサンプルの中国語モデルのダウンロードURLを修正
+ドキュメント
+・Python APIにGPTSoVITSV2などの記載が不足している問題を修正
+・JNIのドキュメントを追加
+
 1.5.0 2026/03/10
 機能追加
 ・GPTSoVITS v2、v3、v2pro対応
