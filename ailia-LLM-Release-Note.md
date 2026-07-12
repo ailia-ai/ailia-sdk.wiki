@@ -1,6 +1,12 @@
 ```
 ailia LLM Release Note
 
+
+1.4.2 2026/07/12
+Arm Windows対応
+JNIのドキュメントを追加
+FlutterでgetBackendListを呼ばずにopenを呼び出すと例外が発生する問題を修正
+
 1.4.1 2026/05/12
 llama.cppの更新 (b7753 -> b8730)
 デコード開始時にkv_cacheを再利用する処理を追加
