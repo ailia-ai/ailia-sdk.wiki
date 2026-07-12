@@ -1,7 +1,6 @@
 ```
 ailia LLM Release Note
 
-
 1.4.2 2026/07/12
 Arm Windows対応
 JNIのドキュメントを追加
