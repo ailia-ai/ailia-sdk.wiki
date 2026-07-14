@@ -1,10 +1,12 @@
 ```
 ailia Tracker Release Note
 
-1.1.1　2026/07/14
+1.1.1 2026/07/14
 機能追加
 ・Arm Windows対応
 ・Python API対応
+不具合の修正
+・WindowsでailiaTrackerGetErrorDetailがエクスポートされていない問題を修正
 ドキュメント
 ・JNIのドキュメントを追加
 
