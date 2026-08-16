@@ -1,6 +1,13 @@
 ```
 ailia AI Voice Release Note
 
+1.5.2 2026/08/16
+動作改善
+・Python APIでpolyphonic.repをSSLが使用できない環境でダウンロードできない問題を修正
+サンプル
+・Pythonサンプルでリファレンス音声をSSLが使用できない環境でダウンロードできない問題を修正
+・Unityサンプルでpolyphonic.repをダウンロードするように修正
+
 1.5.1 2026/07/08
 環境追加
 ・Arm Windows対応
