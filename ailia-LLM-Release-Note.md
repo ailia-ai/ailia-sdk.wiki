@@ -1,6 +1,27 @@
 ```
 ailia LLM Release Note
 
+1.5.0 2026/10/05
+機能追加
+　llama.cppの更新 (b8730 -> b10783)
+　AndroidとArm WindowsのQNN対応
+　Tool Use (Function Calling) API を追加
+　ALM対応
+　ailiaLLMGetErrorDetail APIを追加
+　バックエンド選択APIを追加
+高速化
+　CPUの世代別に異なるGGMLバックエンドを使用することで高速化
+安定性向上
+　VulkanビルドでFlash Attentionを明示的に無効化
+不具合修正
+　n_ctxが0の場合にモデルのコンテキスト長に関わらず512になる問題を修正
+　Linux版でAVX2が有効になっておらずCPU推論が遅い問題を修正
+　CPU推論のスレッド数が4に固定されていた問題を修正
+　ailiaLLMGenerateを呼ばずにailiaLLMSetPromptを連続して呼ぶと、未評価のプロンプトをKVキャッシュ済みと誤認して出力が壊れる問題を修正
+　推論状態の破棄時に文法・サンプリング用samplerを解放するように修正
+サンプル
+　Unity PluginのデフォルトモデルをGemma4 E2Bに変更
+
 1.4.2 2026/07/12
 Arm Windows対応
 JNIのドキュメントを追加
