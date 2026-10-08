@@ -1,6 +1,9 @@
 ```
 ailia LLM Release Note
 
+1.5.0.1 2026/10/08
+Arm Windowsのailia_llm_qnn.dllを更新（QCS6490対応）
+
 1.5.0 2026/10/05
 機能追加
 　llama.cppの更新 (b8730 -> b10783)
