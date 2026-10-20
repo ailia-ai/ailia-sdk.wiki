@@ -1,6 +1,25 @@
 ```
 ailia LLM Release Note
 
+1.5.1 2026/10/20
+機能追加
+　MTP（Multi-Token Prediction）対応
+　ailiaLLMSetNumThreads APIを追加
+高速化
+　Arm WindowsのOpenCLでFlash Attentionを明示的に無効化
+安定性向上
+　VLMおよびALMにおいてファイル名ではなく内容で同一性を検出するように変更
+　QNNでmmprojを開いた場合に一時ファイルを作成しないように変更
+不具合修正
+　QNNのSWA（Sliding Window Attention）におけるKVキャッシュ再利用の精度問題を修正
+　QNNのJson APIでVLMとALMが使用できない問題を修正
+　QNNのメディア入力でKVキャッシュが再利用されない問題を修正
+　Json APIのメディア入力でKVキャッシュが再利用されない問題を修正
+仕様変更
+　Deprecated指定のFlutterのsetMultimodalPrompt APIを削除
+ドキュメント
+　FlutterのAPIリファレンスの改善
+
 1.5.0.1 2026/10/08
 Arm Windowsのailia_llm_qnn.dllを更新（QCS6490対応）
 
