@@ -1,6 +1,13 @@
 ```
 ailia AI Speech Release Note
 
+1.6.0 2026/10/23
+・QNN対応
+・LIVEモードの確定アルゴリズムの改良
+・LIVEモードで話者分離に対応
+・話者分離使用時に話者の切替に合わせて認識結果を分割
+・Androidのarm64以外のバイナリのアーキテクチャが正しくない問題を修正
+
 1.5.3 2026/07/08
 ・Arm Windows対応
 ・JNIに重複していたtranscribeState APIを削除
