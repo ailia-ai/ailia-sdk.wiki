@@ -2,6 +2,113 @@ ailia SDK RELEASE NOTE
 
 ```
 ----------------------------------------------------------
+ailia SDK 1.7.0 (2026/10/30) における変更点
+
+機能追加
+・レイヤー対応
+　・com.microsoft.MatMulNBitsに対応
+　・GRUに対応
+　・RotaryEmbeddingに対応
+・レイヤー拡張
+　・QuantizeLinear/DequantizeLinearのblock_size、output_dtypeに対応
+　・ScatterElements/ScatterNDのreduction=min/maxに対応
+　・Padのaxes入力、mode=wrapに対応
+　・LayerNormalizationのScale/Bのbroadcastに対応
+　・Attentionのmaskのbroadcastに対応
+　・Swishのalpha対応
+・opset拡張
+　・ONNX opset 27に対応
+・データ型対応
+　・FP16/FP32混在モデルに対応（CUDA、Vulkan）
+・プラットフォーム対応
+　・Windows on ArmのVulkan対応
+　・Python PackageのWindows Arm対応
+　・iOSシミュレータ用のバイナリを追加
+　・Jetson Thor向けにSM110カーネルを追加
+　・CUDA 13に対応
+　・Arm MaliでのVulkanのCooperativeMatrixの有効化
+　・NVIDIA DGX Spark（GB10）に対応
+・ailia.js（WebAssembly版）の提供を再開
+　・マルチスレッド対応（numthread引数の追加）
+　・SIMD対応
+
+最適化
+・Fuserの拡張
+　・AttentionのFuse対象を拡張
+・CPU実装の高速化
+　・MultiScaleDeformableAttentionのFuserの追加
+　・MultiScaleDeformableAttention、Activation、LogSoftmaxのSIMD実装の高速化
+　・3次元で要素1を持つMatMulの高速化
+　・M1、M2 MacでのScatterNDの高速化
+　・Cos、Exp、Log、Sin、Sqrt、Reduce系、Pad、ConstantOfShapeのFP16対応
+　・WhereのFP16対応、SIMD対応
+　・PoolingのFP16対応
+　・IsInf、IsNaNのSIMD対応
+　・ReduceLogSumExpの高速化
+・GPU実装の新規追加
+　・MultiScaleDeformableAttention、MatMulNBits、GridSample、GroupNormalization、Tile、Round、Floor、Ceil、TopK、And、Not、Tan、Atan対応追加（CUDA、MPS、Vulkan）
+　・Einsum対応追加（CUDA、MPS、Vulkan）（SAM3.1高速化）
+　・Deconvolution1D対応追加（MPS、Vulkan）（Qwen3TTS高速化）
+　・Mod対応追加（CUDA）
+・GPU実装の拡張
+　・RMSNormalizationのscale入力対応（CUDA、MPS、Vulkan）（Qwen2VL高速化）
+　・5次元以上のGather、FP16のGatherをDNN実行可能に（CUDA、MPS、Vulkan）
+　・Swishのalpha対応（CUDA、MPS、Vulkan）
+・CUDA実装の高速化
+　・Convolution、Deconvolution、Attention、Reduce、LayerNormalization、Concat、Gather、Transpose、Resize、Eltwiseの高速化
+　・temporaryCachePathが指定されている場合にConvolutionのアルゴリズム探索結果をディスクにキャッシュ
+　・Gemm/Matmulにアルゴリズム探索を導入
+　・CUDA内部のNCHW/NHWC変換を高速化
+・Vulkan実装の高速化
+　・GEMM、Reduce、InstanceNormalization、Convolution、Deconvolution、Attention、GridSampleの高速化
+　・シェーダのコンパイルやリソース管理を改善
+・MPS実装の高速化
+　・Attentionの高速化
+・モデル読み込み時間改善
+　・AES命令を持たない環境での暗号化モデルの読み込みの高速化
+・メモリ使用量の削減
+　・MPSでAttentionを有効にした場合のメモリ使用量を削減
+
+パッケージ更新
+・macOS向けのailia_obfuscate_cに電子署名を追加
+・Windows arm64の評価版のailia.dllをライセンスロック版に変更
+
+仕様変更
+・同一のAILIANetworkインスタンスでモデルを2回読み込むとAILIA_STATUS_ALREADY_LOADEDを返すように変更
+・ailiaSummary()の内容拡充
+・ネットワーク全体の処理時間を計測するプロファイルモードAILIA_PROFILE_NETWORKを追加
+・CUDAモジュールのファイル名を「ailia_cuda-(cuDNNバージョン)-(CUDAメジャーバージョン)」の形式に変更
+・JNIのAiliaExceptionから非推奨のSTATUS_*定数を削除（AiliaStatusを使用してください）
+
+不具合の修正
+・外部pbが2GBを超えると出力異常になる問題を修正
+・Reduceのnoop_with_empty_axesの扱いが誤っていた問題を修正
+・QuantizeLinearの丸め処理がONNXの仕様と異なる問題を修正
+・Gather + RopeでShapeが動的に変化するとONNX Runtimeと結果が一致しない問題を修正
+・同一テンソルを2入力とするConcatでエラーになる問題を修正
+・Splitのsplit入力に0が含まれる場合やEmptyテンソルでエラーになる問題を修正（moirai、SAM3.1、zonos）
+・DNNのCastの境界値の挙動がCPUと異なる問題を修正
+・GPU複数搭載のMacでデバイス列挙時にエラーが出る問題を修正
+・MPSのLSTMでバッファのバインドが不足していた問題を修正
+・VulkanでindiciesをFP16で扱うためgroundingdinoの推論結果が不安定になる問題を修正
+・Unity2022でEnvironmentを呼ぶとStripにより例外が発生する問題を修正
+・VulkanのVRAM空き容量を少なく見積もっている問題を修正
+・LayerNormalizationのfuserでsam-3d-objectsのモデル読み込みがSEGVになる問題を修正
+・LayerNormalizationのFuserが、Sub/Divの被演算子が逆のグラフを誤ってfuseする問題を修正
+・Radeon搭載MacのMPSでtanhの境界値がNaNになる問題を修正
+・MPSで最内軸以外のSoftmaxのdispatch形状が誤っていた問題を修正
+・SIMD ReduceLogSumExpがオーバーフローになる問題を修正
+・FP16のGatherElementsでindexが2048を超えると結果が壊れる問題を修正
+・NVIDIA GPUのVulkan(FP16)でDivの結果が精度不足で不正になる問題を修正
+・推論エラー時にGPUのハンドルやパラメーターがメモリリークする問題を修正
+
+ツール更新
+・onnx2prototxtのmetadata_propsの扱いを修正
+・onnx_optimizerで特定モデルで変換エラーが発生する問題を修正
+
+試験的機能
+・AILIA_ENABLE_DNN_SEGMENTによるCUDA Graph対応
+----------------------------------------------------------
 ailia SDK 1.6.1 (2025/12/24) における変更点
 
 不具合の修正
