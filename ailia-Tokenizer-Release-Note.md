@@ -1,6 +1,26 @@
 ```
 ailia Tokenizer Release Note
 
+1.7.0 2026/10/31
+・C API / Unity API / JNI API / Flutter API
+　・AILIA_TOKENIZER_TYPE_QWEN2を追加
+　・ailiaTokenizerAddSpecialTokensに登録済みのトークンを追加した場合は無視されるように変更
+・JNI
+　・openAddedTokensFile/openTokenizerConfigFile/addSpecialTokens APIを追加
+　・encodeWithSpecialTokens APIを追加
+　・decode/decodeWithSpecialTokens APIを追加
+　・絵文字などサロゲートペアを含むテキストが正しく扱われない問題を修正
+・Python API
+　・Qwen2Tokenizerを追加
+・Flutter API
+　・openFileでaddedTokensFile/tokenizerConfigFileに対応
+　・encodeWithSpecialTokens APIを追加
+　・decodeWithSpecialTokens APIを追加
+・ビルド環境更新
+　・macOSのビルド環境をmacos-15に更新
+　・macOSのDeployment Targetを12.0に設定
+　・Androidのバイナリにstripを適用しサイズを削減
+
 1.6.1 2026/07/08
 ・C API
 　・Arm Windows対応
