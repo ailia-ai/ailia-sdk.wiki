@@ -1,6 +1,11 @@
 ```
 ailia LLM Release Note
 
+1.5.2 2026/11/04
+機能追加
+　ailiaLLMSetQNNGraphSwitching APIを追加
+　Arm LinuxのQNN対応
+
 1.5.1 2026/10/20
 機能追加
 　MTP（Multi-Token Prediction）対応
