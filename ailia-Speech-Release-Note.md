@@ -1,6 +1,16 @@
 ```
 ailia AI Speech Release Note
 
+1.6.1 2026/11/04
+・ailiaSpeechVadBuffered APIを追加
+・ailiaSpeechGetQNNModelName APIを追加
+・ailiaSpeechSetQNNGraphSwitching APIを追加
+・Python APIのtranscribe_stepにvad_boundaryオプションを追加
+・VADを使用して無音を削除する際に冒頭に0.5秒のマージンを加えるように変更
+・LIVEモードを使用していない場合も文章の確定でクリア通知を送信するように変更
+・QNNでdlopenに失敗した際にnullptrアクセスが発生する場合がある問題を修正
+・Arm LinuxのQNN対応
+
 1.6.0 2026/10/23
 ・QNN対応
 ・LIVEモードの確定アルゴリズムの改良
