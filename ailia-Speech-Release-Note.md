@@ -1,7 +1,7 @@
 ```
 ailia AI Speech Release Note
 
-1.6.1 2026/11/04
+1.6.1 2026/11/05
 ・ailiaSpeechVadBuffered APIを追加
 ・ailiaSpeechGetQNNModelName APIを追加
 ・ailiaSpeechSetQNNGraphSwitching APIを追加
