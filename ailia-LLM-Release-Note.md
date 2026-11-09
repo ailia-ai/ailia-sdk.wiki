@@ -1,6 +1,29 @@
 ```
 ailia LLM Release Note
 
+1.5.3 2026/11/09
+機能追加
+　Pythonで画像・音声をバッファから読み込む機能を追加
+仕様変更
+　QNNのGraphSwitching無効時は、コンテキストを保持して速度を優先し、LLM・MTPはMTPを開く時点（MTP未使用時は最初の生成時または画像・音声の読み込み前）に読み込むように変更
+　QNNのGraphSwitching有効時は、コンテキストを必要時に読み込み、画像・音声とLLMの切り替え時に解放してメモリ使用量を削減するように変更
+　QNNのモデル読み込み失敗時のエラーコードの詳細化
+　QNNのailiaLLMSetSamplingParamsの設定を次のプロンプト設定から反映するように統一
+　プロンプト設定APIが失敗した場合、設定済みのプロンプトを破棄するように変更
+　モデルを開いたLLMオブジェクトでailiaLLMOpenModelFileを再度呼び出すと、INVALID_STATEを返すように変更
+　生成完了後にailiaLLMGenerateを呼び出した場合、次のプロンプト設定までdone=1を返し続けるように統一
+最適化
+　QNNモデル読み込みの高速化
+不具合修正
+　CPU/GPUで、画像・音声を含むプロンプトのailiaLLMGetPromptTokenCountが埋め込みのトークン数を含まない問題を修正
+　CPU/GPUで、プロンプトが2048の倍数+1トークンの場合に、プロンプトの最後のトークンが生成結果として出力される問題を修正
+　CPU/GPUで、ailiaLLMOpenModelFileでコンテキストの作成に失敗した場合にモデルが解放されない問題を修正
+　QNNでマルチインスタンスを使用した場合に推論に失敗する問題を修正
+サンプル
+　C++のマルチモーダルサンプルのメディアマーカを修正
+ドキュメント
+　API呼び出しの状態遷移の説明を追加
+
 1.5.2 2026/11/04
 機能追加
 　ailiaLLMSetQNNGraphSwitching APIを追加
