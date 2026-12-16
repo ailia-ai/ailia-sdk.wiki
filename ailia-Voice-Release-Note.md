@@ -1,6 +1,36 @@
 ```
 ailia AI Voice Release Note
 
+1.6.0 2026/11/30
+環境追加
+・Qwen3-TTSでCore MLのモデルに対応(macOS 15以降、iOS 18以降)
+モデル追加
+・Qwen3-TTS対応
+API追加
+・Qwen3-TTSのモデル読み込みAPI(ailiaVoiceOpenQwen3TTSModelFile)を追加
+・言語指定API(ailiaVoiceSetLanguage)を追加
+・ストリーミング入力API(ailiaVoiceStreamingStart、ailiaVoiceStreamingPushText、ailiaVoiceStreamingFlush、ailiaVoiceStreamingCompute、ailiaVoiceStreamingEnd)を追加
+・サンプリング設定API(ailiaVoiceSetSamplingParameters、ailiaVoiceSetSeed)を追加
+・生成上限設定API(ailiaVoiceSetMaxNewTokens、ailiaVoiceSetMaxRetryCount)を追加
+・Qwen3-TTSのリファレンスデータの保存・復元API(ailiaVoiceGetReferenceDataSize、ailiaVoiceGetReferenceData、ailiaVoiceSetReferenceData)を追加
+・ailia Voiceのステータス(AILIA_VOICE_STATUS_*)を追加
+・文章の終わりに達しなかったことを示すステータス(AILIA_VOICE_STATUS_EOS_NOT_REACHED)を追加
+高速化
+・GPT-SoVITS V1、V2、V2 Proで同じリファレンス音声を使用する際、VITSのリファレンス音声の計算を省略
+仕様変更
+・Qwen3-TTS対応のためAILIA_VOICE_API_CALLBACK_VERSIONを3から4に変更
+・互換性用の定数AILIA_VOICE_TEXT_POST_PROCESS_APPEND_PUNCTUATIONを削除
+依存ライブラリ
+・ailia SDKを1.7.0に更新
+・ailia Tokenizer 1.7.0を追加(Qwen3-TTSを使用しない場合も必要)
+サンプル
+・C/Python/Unity/JNI/FlutterのサンプルにQwen3-TTSを追加
+・C/Unity/JNI/FlutterのサンプルにQwen3-TTSのストリーミング入力を追加
+・C/Unity/FlutterのサンプルでmacOSの場合にQwen3-TTSのCore MLを選択可能に
+・Qwen3-TTSのモデルのダウンロードスクリプトを追加
+ドキュメント
+・C/C#/Python/Flutter/JNIのドキュメントにQwen3-TTSとストリーミング入力を追加
+
 1.5.3 2026/10/31
 モデル追加
 ・GPT-SoVITS v2 ProのVITSに蒸留モデルを追加
