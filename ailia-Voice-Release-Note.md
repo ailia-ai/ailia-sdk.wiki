@@ -1,6 +1,20 @@
 ```
 ailia AI Voice Release Note
 
+1.7.0 2026/12/20
+環境追加
+・QNNに対応（Qwen3-TTS、GPT-SoVITS V2 Pro）
+・MediaTek Neuron Adapterに対応（Qwen3-TTS、GPT-SoVITS V2 Pro）
+API追加
+・SoC名を取得する共通API（ailiaVoiceGetModelName）を追加
+・QNNのGraph Switchingを設定するAPI（ailiaVoiceSetQNNGraphSwitching）を追加
+・GPT-SoVITS V2 Proでリファレンスデータの保存（ailiaVoiceGetReferenceDataSize、ailiaVoiceGetReferenceData）と復元（ailiaVoiceSetReferenceData）に対応
+・GPT-SoVITS V2 Proでリファレンスデータの作成時はデコーダー、復元して合成する場合はCNHubertとSVを省略可能に
+ドキュメント
+・QNNとNeuron Adapterの利用手順を追加
+サンプル
+・Linux ARM64向けビルド済みC++サンプルを追加
+
 1.6.0 2026/11/30
 環境追加
 ・Qwen3-TTSでCore MLのモデルに対応(macOS 15以降、iOS 18以降)
