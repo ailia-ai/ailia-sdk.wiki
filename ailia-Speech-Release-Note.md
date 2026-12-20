@@ -1,6 +1,15 @@
 ```
 ailia AI Speech Release Note
 
+1.7.0 2026/12/20
+・MediaTek Neuron Adapter対応
+・ailiaSpeechGetModelName APIを追加
+・QNNでハッシュ検証の範囲を変更することでモデルを開く速度を改善
+・話者分離で短い発話が存在する場合も話者IDがUNKNOWNにならないように変更
+・話者分離の話者の切り替えに合わせた認識結果の分割を再デコード方式からタイムスタンプ方式に変更
+・Unityサンプルの公開メソッド名を CopyModelToPesistentDataPath から CopyModelToPersistentDataPath に修正
+・macOSのビルド環境をmacos15に更新
+
 1.6.1 2026/11/05
 ・ailiaSpeechVadBuffered APIを追加
 ・ailiaSpeechGetQNNModelName APIを追加
