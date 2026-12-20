@@ -1,6 +1,16 @@
 ```
 ailia LLM Release Note
 
+1.6.0 2026/12/20
+機能追加
+　Neuron AdapterでGemma 4 E2B/E4Bに対応
+仕様変更
+　macOS版のビルド環境をmacOS 15に更新
+最適化
+　Tool Use時のGreedy Decodeを高速化
+　QNNのGemma 4 E2B/E4Bの長文プロンプト処理を最適化
+　QNNの比較用 FP16 出力をデフォルトで無効化
+
 1.5.3 2026/11/09
 機能追加
 　Pythonで画像・音声をバッファから読み込む機能を追加
